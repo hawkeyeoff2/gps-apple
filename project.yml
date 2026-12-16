@@ -4,23 +4,35 @@ name: PocketTruckGPS
 options:
   deploymentTarget:
     iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
 
 targets:
   PocketTruckGPS:
     type: application
     platform: iOS
+
     sources:
-      - ContentView.swift
-      - ETS2PocketGPSApp.swift
+      - path: ContentView.swift
+      - path: ETS2PocketGPSApp.swift
+
     info:
+      path: Info.plist
       properties:
         CFBundleDisplayName: Pocket Truck GPS
-        NSLocalNetworkUsageDescription: "Se connecte à votre PC pour recevoir les données ETS2 sur le réseau local."
+        NSLocalNetworkUsageDescription: "Se connecte à votre PC pour recevoir les données GPS d'Euro Truck Simulator 2."
         UILaunchScreen: {}
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hawkeyeoff2.pockettruckgps
-        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
-        SWIFT_VERSION: "5.0"
+        PRODUCT_NAME: PocketTruckGPS
         TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
         CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        SUPPORTED_PLATFORMS: iphoneos
