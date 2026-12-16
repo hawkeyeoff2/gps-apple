@@ -13,14 +13,14 @@ targets:
       - ContentView.swift
       - ETS2PocketGPSApp.swift
     info:
-      path: Info.plist
+      properties:
+        CFBundleDisplayName: Pocket Truck GPS
+        NSLocalNetworkUsageDescription: "Se connecte à votre PC pour recevoir les données ETS2 sur le réseau local."
+        UILaunchScreen: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hawkeyeoff2.pockettruckgps
-        PRODUCT_NAME: PocketTruckGPS
         IPHONEOS_DEPLOYMENT_TARGET: "15.0"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
-        GENERATE_INFOPLIST_FILE: "NO"
         CODE_SIGNING_ALLOWED: "NO"
-        CODE_SIGNING_REQUIRED: "NO"
