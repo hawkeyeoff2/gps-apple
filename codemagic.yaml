@@ -1,1 +1,45 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Pocket Truck GPS - iOS 15
+    max_build_duration: 60
+    instance_type: mac_mini_m2
 
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate --spec project.yml
+
+      - name: Build iOS application
+        script: |
+          xcodebuild \
+            -project PocketTruckGPS.xcodeproj \
+            -scheme PocketTruckGPS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH="build/Build/Products/Release-iphoneos/PocketTruckGPS.app"
+
+          test -d "$APP_PATH"
+
+          mkdir -p package/Payload
+          cp -R "$APP_PATH" package/Payload/
+
+          cd package
+          zip -r ../PocketTruckGPS.ipa Payload
+
+    artifacts:
+      - PocketTruckGPS.ipa
+      - build/Build/Products/Release-iphoneos/*.app
