@@ -1,0 +1,26 @@
+
+name: PocketTruckGPS
+
+options:
+  deploymentTarget:
+    iOS: "15.0"
+
+targets:
+  PocketTruckGPS:
+    type: application
+    platform: iOS
+    sources:
+      - ContentView.swift
+      - ETS2PocketGPSApp.swift
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hawkeyeoff2.pockettruckgps
+        PRODUCT_NAME: PocketTruckGPS
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
